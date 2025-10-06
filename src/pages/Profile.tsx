@@ -15,8 +15,19 @@ export default function Profile() {
   };
 
   const handleLogout = () => {
-    // In a real app, this would clear authentication
-    alert("Logged out successfully!");
+    // Add confirmation dialog
+    if (window.confirm("Are you sure you want to log out?")) {
+      // Clear authentication data
+      localStorage.removeItem("authToken");
+      localStorage.removeItem("onboardingCompleted");
+      
+      // Clear any other user-related data if needed
+      // localStorage.removeItem("userPreferences");
+      // localStorage.removeItem("portfolioData");
+      
+      // Navigate to login screen
+      navigate("/auth/login");
+    }
   };
 
   return (
